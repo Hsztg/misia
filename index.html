@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1b2430" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Krótka weryfikacja</title>
+  <title>Krótka kontrola dla Misi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -297,10 +297,22 @@
       border: 1.5px solid var(--line);
       border-radius: 18px;
       background: #fbf8f3;
-      font-size: 34px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
+    }
+
+    .tile .face { font-size: 30px; line-height: 1; }
+
+    .tile .name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.1;
     }
 
     .tile.on {
@@ -609,7 +621,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="logo" aria-hidden="true">?</div>
-        <span>Biuro Dziwnych Spraw</span>
+        <span>Biuro Spraw Misi</span>
       </div>
       <div class="step-pill" id="stepPill">Krok 1/5</div>
     </header>
@@ -619,24 +631,24 @@
     <main class="stage">
       <section class="screen active" data-screen="intro">
         <div class="card">
-          <div class="hero-emoji">🕵️</div>
-          <div class="kicker">Protokół #DS-0105</div>
-          <h1>Chwila. Musimy Cię zweryfikować.</h1>
-          <p class="lead">System wykrył podejrzaną ilość koca, herbaty i westchnień przy oknie. Zanim cokolwiek się wydarzy, przejdź krótką, całkowicie poważną ankietę.</p>
+          <div class="hero-emoji">🧸</div>
+          <div class="kicker">Protokół #MISIA-0105</div>
+          <h1>Misiaczku, chwila. Musimy Cię sprawdzić.</h1>
+          <p class="lead">System wykrył za dużo nauki, za mało herbaty i podejrzanie dużo zimna. Zanim cokolwiek się wydarzy, przejdź krótką, całkowicie poważną kontrolę.</p>
           <div class="stack">
-            <button class="btn btn-primary" data-next="cold">Zaczynamy tę farsę</button>
+            <button class="btn btn-primary" data-next="cold">Dobra, pszczółko, zaczynamy</button>
           </div>
-          <p class="hint">Szacowany czas: mniej niż zaparzenie herbaty. Wynik: tajny.</p>
+          <p class="hint">Szacowany czas: mniej niż zaparzenie herbaty. Wynik i tak znamy.</p>
         </div>
       </section>
 
       <section class="screen" data-screen="cold">
         <div class="card">
           <div class="kicker">Pytanie kontrolne</div>
-          <h2>Czy lubisz zimno?</h2>
-          <p class="lead">Odpowiedz szczerze. Przycisk „Tak” bywa… nieśmiały.</p>
+          <h2>Pszczółko, czy Ty lubisz zimno?</h2>
+          <p class="lead">Odpowiedz szczerze. Przycisk „Tak” wie, że kłamiesz, więc ucieka.</p>
           <div class="choice-row" id="coldRow">
-            <button class="btn btn-primary" id="noCold">Nie, dziękuję</button>
+            <button class="btn btn-primary" id="noCold">Nie, misiaczku, nigdy</button>
             <div class="dodge-arena" id="dodgeArena">
               <button class="btn btn-ghost runaway" id="yesCold">Tak</button>
             </div>
@@ -648,14 +660,14 @@
       <section class="screen" data-screen="reasons">
         <div class="card">
           <div class="kicker">Wielokrotny wybór</div>
-          <h2>Zaznacz, co Cię ostatnio męczy</h2>
-          <p class="lead">Minimum dwa punkty. Im szczerzej, tym lepiej dla nauki. I dla Ciebie.</p>
+          <h2>Słodziaczku, zaznacz co Cię męczy</h2>
+          <p class="lead">Minimum dwa punkty. Studia i tak pewnie wejdą same.</p>
           <div class="checks" id="reasonList">
-            <button class="check" type="button"><span class="box"></span>Poniedziałek, który trwa od wtorku</button>
-            <button class="check" type="button"><span class="box"></span>Szare niebo w trybie oszczędzania baterii</button>
-            <button class="check" type="button"><span class="box"></span>Sweter, który gryzie bez ostrzeżenia</button>
-            <button class="check" type="button"><span class="box"></span>Herbata stygnąca w tempie olimpijskim</button>
-            <button class="check" type="button"><span class="box"></span>Serial obejrzany już trzy razy</button>
+            <button class="check" type="button"><span class="box"></span>Studia, które nie znają słowa „przerwa”</button>
+            <button class="check" type="button"><span class="box"></span>Nauka, która wchodzi bez pukania</button>
+            <button class="check" type="button"><span class="box"></span>Zimno, które zawsze wygrywa z Tobą</button>
+            <button class="check" type="button"><span class="box"></span>Herbata stygnąca, zanim zdążysz usiąść</button>
+            <button class="check" type="button"><span class="box"></span>Prison Break, którego jeszcze nie dokończyliśmy</button>
           </div>
           <div class="stack">
             <button class="btn btn-primary" id="reasonsNext" disabled>Dalej</button>
@@ -666,9 +678,9 @@
 
       <section class="screen" data-screen="captcha">
         <div class="card">
-          <div class="kicker">Test człowieczeństwa</div>
-          <h2>Udowodnij, że nie jesteś pingwinem</h2>
-          <p class="lead">Zaznacz wszystko, co <strong>nie</strong> jest pingwinem. Pingwiny lubią zimno. My już wiemy, że Ty nie.</p>
+          <div class="kicker">Test stada</div>
+          <h2>Myszko, rozpoznaj swoje zwierzaki</h2>
+          <p class="lead">Zaznacz tylko domowników: Lilę, Rocky’ego, Kotka i Kicię. Reszta to przypadkowi goście.</p>
           <div class="grid" id="captchaGrid"></div>
           <div class="stack">
             <button class="btn btn-primary" id="captchaNext">Sprawdź</button>
@@ -680,8 +692,8 @@
       <section class="screen" data-screen="hold">
         <div class="card">
           <div class="kicker">Ostatnia formalność</div>
-          <h2>Przytrzymaj, aż pasek się napełni</h2>
-          <p class="lead">Nie puszczaj. Serio. To bardzo oficjalny przycisk i łatwo się obraża.</p>
+          <h2>Piękna, przytrzymaj aż pasek się napełni</h2>
+          <p class="lead">Nie puszczaj. To oficjalny przycisk i łatwo się obraża. Jak herbata bez cukru.</p>
           <div class="hold-wrap">
             <button class="hold-btn" id="holdBtn" type="button">
               <i class="hold-fill" id="holdFill"></i>
@@ -695,15 +707,15 @@
       <section class="screen" data-screen="scan">
         <div class="card">
           <div class="kicker">Analiza</div>
-          <h2>Liczymy Twoje odpowiedzi…</h2>
+          <h2>Liczymy odpowiedzi Misi…</h2>
           <p class="lead">Proszę nie odświeżać. I nie zgadywać. Zgadywanie psuje dramaturgię.</p>
           <div class="loader">
             <div class="loader-line"><i></i></div>
             <ul class="scan-list" id="scanList">
-              <li>Sprawdzam stosunek do zimy…</li>
-              <li>Mierzę poziom zmęczenia poniedziałkiem…</li>
-              <li>Wykluczam tożsamość pingwina…</li>
-              <li>Wykryto potrzebę słońca… czekaj, tego nie powinno tu być.</li>
+              <li>Sprawdzam, czy Misia nadal nienawidzi zimna…</li>
+              <li>Liczą się studia, nauka i wystygła herbata…</li>
+              <li>Meldują się Lila, Rocky, Kotek i Kicia…</li>
+              <li>Wykryto ochotę na pizzę z Salerno… i trochę słońca.</li>
             </ul>
           </div>
         </div>
@@ -712,9 +724,9 @@
       <section class="screen" data-screen="finale">
         <div class="finale-wrap">
           <div class="finale-title">
-            <div class="kicker" style="justify-content:center;color:#0e3d52;">Weryfikacja zakończona</div>
-            <h1>Niespodzianka odblokowana</h1>
-            <p>Karta pokładowa jest już wystawiona.</p>
+            <div class="kicker" style="justify-content:center;color:#0e3d52;">Kontrola zakończona</div>
+            <h1>Misia, bilet jest już wystawiony</h1>
+            <p>Resztę ogarniam ja. Ty tylko weź dobry humor.</p>
           </div>
 
           <article class="ticket" aria-label="Karta pokładowa">
@@ -749,7 +761,7 @@
               </div>
               <div>
                 <small>Pasażerka</small>
-                <strong>Dominika Sędzikowska</strong>
+                <strong>Dominika „Misia” Sędzikowska</strong>
               </div>
               <div>
                 <small>Miejsce</small>
@@ -757,7 +769,7 @@
               </div>
               <div style="grid-column: 1 / -1;">
                 <small>Bagaż</small>
-                <strong>dobry humor i okulary przeciwsłoneczne</strong>
+                <strong>herbata, dobry humor i okulary przeciwsłoneczne</strong>
               </div>
             </div>
 
@@ -774,7 +786,7 @@
             <div class="stamp">Lecimy</div>
           </article>
 
-          <p class="finale-note">Spakuj dokument i dobry humor. Resztą zajmuję się ja.</p>
+          <p class="finale-note">Misiaczku, spakuj dokument. Herbatę, słońce i pizzę z plaży biorę na siebie.</p>
         </div>
       </section>
     </main>
@@ -806,10 +818,10 @@
     const coldToast = document.getElementById("coldToast");
     let dodges = 0;
     const dodgeLines = [
-      "Ej. Ten przycisk ma własne zdanie.",
-      "Nadal ucieka. Ciekawe, czemu.",
-      "Może jednak kliknij ten drugi?",
-      "Dobra, złapałaś go. Ale odpowiedź i tak znamy."
+      "Ej, pszczółko. Ten przycisk zna Cię lepiej.",
+      "Nadal ucieka. Zimno? Ty? No błagam.",
+      "Myszko, kliknij ten drugi. Tam jest prawda.",
+      "Dobra, słodziaczku, złapałaś go. Ale odpowiedź i tak znamy."
     ];
 
     const dodgeArena = document.getElementById("dodgeArena");
@@ -834,7 +846,7 @@
         e.preventDefault();
         return;
       }
-      coldToast.textContent = "Hmm. Podejrzane. Spróbuj jednak „Nie”.";
+      coldToast.textContent = "Hmm. Podejrzane, piękna. Spróbuj jednak „Nie”.";
     });
 
     document.getElementById("noCold").addEventListener("click", () => show("reasons"));
@@ -853,7 +865,7 @@
         btn.classList.toggle("on");
         btn.querySelector(".box").textContent = btn.classList.contains("on") ? "✓" : "";
         reasonsNext.disabled = selectedReasons() < 2;
-        reasonsToast.textContent = selectedReasons() < 2 ? "Zaznacz przynajmniej dwa. Dla formalności." : "";
+        reasonsToast.textContent = selectedReasons() < 2 ? "Zaznacz przynajmniej dwa, misiaczku." : "";
       });
     });
 
@@ -861,15 +873,15 @@
 
     // Captcha
     const captchaItems = [
-      { emoji: "🐧", penguin: true },
-      { emoji: "☕", penguin: false },
-      { emoji: "🐧", penguin: true },
-      { emoji: "🛋️", penguin: false },
-      { emoji: "🍕", penguin: false },
-      { emoji: "🐧", penguin: true },
-      { emoji: "🎧", penguin: false },
-      { emoji: "🐧", penguin: true },
-      { emoji: "📚", penguin: false }
+      { emoji: "🐶", name: "Lila", pet: true },
+      { emoji: "🐧", name: "Pingwin", pet: false },
+      { emoji: "🐕", name: "Rocky", pet: true },
+      { emoji: "🦊", name: "Lis", pet: false },
+      { emoji: "🐱", name: "Kotek", pet: true },
+      { emoji: "🐸", name: "Żaba", pet: false },
+      { emoji: "🐈", name: "Kicia", pet: true },
+      { emoji: "🦄", name: "Jednorożec", pet: false },
+      { emoji: "🐻", name: "Miś", pet: false }
     ];
     const captchaGrid = document.getElementById("captchaGrid");
     const captchaToast = document.getElementById("captchaToast");
@@ -878,9 +890,9 @@
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "tile";
-      tile.textContent = item.emoji;
-      tile.dataset.penguin = item.penguin ? "1" : "0";
-      tile.setAttribute("aria-label", item.penguin ? "Pingwin" : "Nie pingwin");
+      tile.innerHTML = `<span class="face">${item.emoji}</span><span class="name">${item.name}</span>`;
+      tile.dataset.pet = item.pet ? "1" : "0";
+      tile.setAttribute("aria-label", item.name);
       tile.addEventListener("click", () => tile.classList.toggle("on"));
       captchaGrid.appendChild(tile);
     });
@@ -888,11 +900,11 @@
     document.getElementById("captchaNext").addEventListener("click", () => {
       const tiles = [...captchaGrid.children];
       const ok = tiles.every((tile) => {
-        const should = tile.dataset.penguin === "0";
+        const should = tile.dataset.pet === "1";
         return tile.classList.contains("on") === should;
       });
       if (!ok) {
-        captchaToast.textContent = "Prawie. Pingwinów nie ruszamy, resztę zaznacz.";
+        captchaToast.textContent = "Prawie, myszko. Zaznacz tylko Lilę, Rocky’ego, Kotka i Kicię.";
         return;
       }
       captchaToast.textContent = "";
@@ -916,7 +928,7 @@
       holdStart = 0;
       holdFill.style.width = "0%";
       holdLabel.textContent = "Przytrzymaj mnie";
-      holdToast.textContent = "Puściłaś za wcześnie. Przycisk jest urażony, ale wybacza.";
+      holdToast.textContent = "Puściłaś za wcześnie, słodziaczku. Przycisk wybacza, ale trzeba od nowa.";
     }
 
     function tickHold(now) {
