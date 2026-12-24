@@ -734,6 +734,15 @@
       cursor: pointer;
     }
 
+    .quiz-photo {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin: 14px 0 4px;
+      display: block;
+    }
+
     .photo-row img {
       width: 100%;
       height: 280px;
@@ -810,7 +819,7 @@
         <div class="logo" aria-hidden="true">?</div>
         <span>dla Misi</span>
       </div>
-      <div class="step-pill" id="stepPill">Krok 1/7</div>
+      <div class="step-pill" id="stepPill">Krok 1/9</div>
     </header>
 
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -873,6 +882,36 @@
             <button class="btn btn-primary" id="captchaNext">Sprawdź</button>
           </div>
           <p class="toast" id="captchaToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="place">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>Gdzie to było?</h2>
+          <p class="lead">Patrz na minę. I na miasto za nami.</p>
+          <img class="quiz-photo" src="photos/barcelona.jpg" alt="Zdjęcie z wyjazdu" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-place="wrong">Zakopane, tylko ciepło było</button>
+            <button class="btn btn-primary" data-place="ok">Barcelona, Jardins del Mirador</button>
+            <button class="btn btn-ghost" data-place="wrong">Gdzieś nad polskim morzem</button>
+          </div>
+          <p class="toast" id="placeToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="when">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>A kiedy to było?</h2>
+          <p class="lead">Miesiąc i rok. Bez ściągania z galerii.</p>
+          <img class="quiz-photo" src="photos/barcelona.jpg" alt="Zdjęcie z wyjazdu" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-when="wrong">Lipiec 2025</button>
+            <button class="btn btn-primary" data-when="ok">Październik 2026</button>
+            <button class="btn btn-ghost" data-when="wrong">Styczeń 2026</button>
+          </div>
+          <p class="toast" id="whenToast"></p>
         </div>
       </section>
 
@@ -1081,15 +1120,15 @@
     const screens = [...document.querySelectorAll(".screen")];
     const stepPill = document.getElementById("stepPill");
     const progressBar = document.getElementById("progressBar");
-    const order = ["intro", "cold", "reasons", "captcha", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
-    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, love: 4, pizza: 5, tea: 6, hold: 7, scan: 7, finale: 7, yesTrip: 7, dinner: 7 };
+    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, love: 6, pizza: 7, tea: 8, hold: 9, scan: 9, finale: 9, yesTrip: 9, dinner: 9 };
 
     function show(name) {
       screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
       const step = stepMap[name] || 1;
       const done = name === "finale" || name === "yesTrip" || name === "dinner";
-      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/7`;
-      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 9) * 100)}%`;
+      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/9`;
+      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 11) * 100)}%`;
       if (name === "finale") startFinale();
       if (name === "scan") runScan();
       if (name === "yesTrip") startYesTrip();
@@ -1196,7 +1235,31 @@
         return;
       }
       captchaToast.textContent = "";
-      show("love");
+      show("place");
+    });
+
+    document.querySelectorAll("[data-place]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("placeToast");
+        if (btn.dataset.place === "ok") {
+          toast.textContent = "No właśnie. Barcelona. I ta mina.";
+          setTimeout(() => show("when"), 800);
+        } else {
+          toast.textContent = "Nie. To nie to miejsce. Spróbuj jeszcze raz.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-when]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("whenToast");
+        if (btn.dataset.when === "ok") {
+          toast.textContent = "Tak. 23 października 2026, jakoś po 16.";
+          setTimeout(() => show("love"), 900);
+        } else {
+          toast.textContent = "Nie ten termin. Spróbuj jeszcze raz.";
+        }
+      });
     });
 
     const noLove = document.getElementById("noLove");
@@ -1392,6 +1455,7 @@
     document.getElementById("ideaNo").addEventListener("click", () => show("dinner"));
 
     const photos = [
+      { src: "photos/barcelona.jpg", cap: "Barcelona, październik 2026" },
       { src: "photos/01.jpg", cap: "" },
       { src: "photos/02.jpg", cap: "" },
       { src: "photos/03.jpg", cap: "" },
