@@ -599,6 +599,105 @@
       line-height: 1.45;
     }
 
+    .decision {
+      background: rgba(255, 250, 241, 0.92);
+      border: 1px solid rgba(14, 61, 82, 0.12);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 14px 30px rgba(14, 61, 82, 0.12);
+    }
+
+    .decision h2 {
+      font-size: 24px;
+      color: var(--sea-deep);
+      margin-bottom: 8px;
+    }
+
+    .decision p {
+      color: #24586c;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .decision .stack { margin-top: 0; }
+
+    body.dinner {
+      background:
+        radial-gradient(700px 320px at 50% 0%, rgba(201, 161, 91, 0.22), transparent 60%),
+        linear-gradient(180deg, #120e0c 0%, #1c1512 55%, #0c0a09 100%);
+      color: #f6efe4;
+    }
+
+    body.dinner .topbar,
+    body.dinner .progress { display: none; }
+
+    .dinner-card {
+      background: #1a1411;
+      border: 1px solid rgba(201, 161, 91, 0.35);
+      border-radius: 24px;
+      padding: 24px 18px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      animation: ticketIn 0.8s cubic-bezier(.2,.9,.2,1.15) both;
+    }
+
+    .dinner-card .kicker { color: #c9a15b; justify-content: center; }
+
+    .dinner-card h1,
+    .dinner-card h2 { color: #f6efe4; }
+
+    .dinner-card p {
+      color: #d8cbb8;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .candle {
+      font-size: 46px;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+
+    .dinner-meta {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .dinner-meta div {
+      border-top: 1px solid rgba(201, 161, 91, 0.2);
+      padding-top: 10px;
+    }
+
+    .dinner-meta small {
+      display: block;
+      color: #c9a15b;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .dinner-meta strong {
+      display: block;
+      margin-top: 3px;
+      color: #f6efe4;
+      font-size: 16px;
+    }
+
+    .yes-card {
+      background: rgba(255, 250, 241, 0.94);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(14, 61, 82, 0.16);
+    }
+
+    .yes-card h1 { color: var(--sea-deep); }
+    .yes-card p { color: #24586c; line-height: 1.5; margin-top: 10px; }
+
     #confetti {
       position: fixed;
       inset: 0;
@@ -787,6 +886,54 @@
           </article>
 
           <p class="finale-note">Misiaczku, spakuj dokument. Herbatę, słońce i pizzę z plaży biorę na siebie.</p>
+
+          <div class="decision">
+            <h2>Misia, czy to dobry pomysł?</h2>
+            <p>Wiem, że wcześniej mówiłaś, że nie. I tak chcę usłyszeć, co myślisz teraz, kiedy bilet już leży przed Tobą.</p>
+            <div class="stack">
+              <button class="btn btn-primary" id="ideaYes">Tak, to dobry pomysł</button>
+              <button class="btn btn-ghost" id="ideaNo">Nie, to zły pomysł</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="yesTrip">
+        <div class="finale-wrap">
+          <div class="yes-card">
+            <div class="hero-emoji">☀️</div>
+            <h1>To lecimy, misiaczku</h1>
+            <p>Bilet zostaje. Miejsce nadal obok mnie, a resztę biorę na siebie.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="dinner">
+        <div class="finale-wrap">
+          <article class="dinner-card">
+            <div class="candle" aria-hidden="true">🕯️</div>
+            <div class="kicker">Plan B, ale piękny</div>
+            <h1>To zapraszam Cię na kolację w ciemności</h1>
+            <p>Skoro Cypr to według Ciebie zły pomysł, zmieniam atrakcję. Kolacja w ciemności: jesz, nie widząc talerza, a kelnerzy prowadzą Cię przez smaki.</p>
+            <div class="dinner-meta">
+              <div>
+                <small>Zaproszona</small>
+                <strong>Misia</strong>
+              </div>
+              <div>
+                <small>Atrakcja</small>
+                <strong>Kolacja w ciemności</strong>
+              </div>
+              <div>
+                <small>Miejsce</small>
+                <strong>obok mnie</strong>
+              </div>
+              <div>
+                <small>Zasada</small>
+                <strong>telefon do kieszeni, oczy zamknięte na światło, otwarte na smak</strong>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
     </main>
@@ -796,16 +943,19 @@
     const screens = [...document.querySelectorAll(".screen")];
     const stepPill = document.getElementById("stepPill");
     const progressBar = document.getElementById("progressBar");
-    const order = ["intro", "cold", "reasons", "captcha", "hold", "scan", "finale"];
-    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, hold: 4, scan: 5, finale: 5 };
+    const order = ["intro", "cold", "reasons", "captcha", "hold", "scan", "finale", "yesTrip", "dinner"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, hold: 4, scan: 5, finale: 5, yesTrip: 5, dinner: 5 };
 
     function show(name) {
       screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
       const step = stepMap[name] || 1;
-      stepPill.textContent = name === "finale" ? "Gotowe" : `Krok ${step}/5`;
+      const done = name === "finale" || name === "yesTrip" || name === "dinner";
+      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/5`;
       progressBar.style.width = `${Math.min(100, (order.indexOf(name) / (order.length - 2)) * 100)}%`;
       if (name === "finale") startFinale();
       if (name === "scan") runScan();
+      if (name === "yesTrip") startYesTrip();
+      if (name === "dinner") startDinner();
     }
 
     document.querySelectorAll("[data-next]").forEach((btn) => {
@@ -1017,11 +1167,30 @@
     }
 
     function startFinale() {
+      document.body.classList.remove("dinner");
       document.body.classList.add("finale");
       document.querySelector('meta[name="theme-color"]').setAttribute("content", "#7ec8e3");
       resizeCanvas();
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) burst();
     }
+
+    function startYesTrip() {
+      document.body.classList.remove("dinner");
+      document.body.classList.add("finale");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", "#7ec8e3");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) burst();
+    }
+
+    function startDinner() {
+      document.body.classList.remove("finale");
+      document.body.classList.add("dinner");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", "#120e0c");
+      confettiOn = false;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+
+    document.getElementById("ideaYes").addEventListener("click", () => show("yesTrip"));
+    document.getElementById("ideaNo").addEventListener("click", () => show("dinner"));
 
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
