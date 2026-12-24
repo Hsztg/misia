@@ -819,7 +819,7 @@
         <div class="logo" aria-hidden="true">?</div>
         <span>dla Misi</span>
       </div>
-      <div class="step-pill" id="stepPill">Krok 1/16</div>
+      <div class="step-pill" id="stepPill">Krok 1/17</div>
     </header>
 
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -1017,6 +1017,21 @@
             <button class="btn btn-ghost" data-sylwester="wrong">Andrzejki</button>
           </div>
           <p class="toast" id="sylwesterToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="milena">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>A tu jaka była okazja?</h2>
+          <p class="lead">Czarne ciuchy, wielkie uśmiechy i zero balonów z rokiem. Trzeba pamiętać.</p>
+          <img class="quiz-photo" src="photos/milena-18.jpg" alt="Zdjęcie z imprezy" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-milena="wrong">Sylwester</button>
+            <button class="btn btn-primary" data-milena="ok">18. urodziny Mileny</button>
+            <button class="btn btn-ghost" data-milena="wrong">Studniówka</button>
+          </div>
+          <p class="toast" id="milenaToast"></p>
         </div>
       </section>
 
@@ -1225,15 +1240,15 @@
     const screens = [...document.querySelectorAll(".screen")];
     const stepPill = document.getElementById("stepPill");
     const progressBar = document.getElementById("progressBar");
-    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "madera", "maderaWhen", "cabo", "caboWhen", "sylwester", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
-    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, madera: 8, maderaWhen: 9, cabo: 10, caboWhen: 11, sylwester: 12, love: 13, pizza: 14, tea: 15, hold: 16, scan: 16, finale: 16, yesTrip: 16, dinner: 16 };
+    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "madera", "maderaWhen", "cabo", "caboWhen", "sylwester", "milena", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, madera: 8, maderaWhen: 9, cabo: 10, caboWhen: 11, sylwester: 12, milena: 13, love: 14, pizza: 15, tea: 16, hold: 17, scan: 17, finale: 17, yesTrip: 17, dinner: 17 };
 
     function show(name) {
       screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
       const step = stepMap[name] || 1;
       const done = name === "finale" || name === "yesTrip" || name === "dinner";
-      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/16`;
-      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 18) * 100)}%`;
+      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/17`;
+      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 19) * 100)}%`;
       if (name === "finale") startFinale();
       if (name === "scan") runScan();
       if (name === "yesTrip") startYesTrip();
@@ -1444,9 +1459,21 @@
         const toast = document.getElementById("sylwesterToast");
         if (btn.dataset.sylwester === "ok") {
           toast.textContent = "Tak. Sylwester 2025/2026. I te balony.";
-          setTimeout(() => show("love"), 900);
+          setTimeout(() => show("milena"), 900);
         } else {
           toast.textContent = "Nie. To nie urodziny i nie Andrzejki.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-milena]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("milenaToast");
+        if (btn.dataset.milena === "ok") {
+          toast.textContent = "Tak. 18. urodziny Mileny.";
+          setTimeout(() => show("love"), 900);
+        } else {
+          toast.textContent = "Nie. To nie Sylwester i nie studniówka.";
         }
       });
     });
@@ -1658,6 +1685,7 @@
       { src: "photos/08.jpg", cap: "" },
       { src: "photos/09.jpg", cap: "Politechnika Łódzka" },
       { src: "photos/sylwester.jpg", cap: "Sylwester 2025/2026" },
+      { src: "photos/milena-18.jpg", cap: "18. urodziny Mileny" },
       { src: "photos/11.jpg", cap: "" },
       { src: "photos/12.jpg", cap: "" },
       { src: "photos/13.jpg", cap: "" },
