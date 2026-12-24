@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b2430" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Krótka weryfikacja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1b2430;
+      --muted: #5c6773;
+      --paper: #f6f3ee;
+      --card: #ffffff;
+      --line: #e4ddd2;
+      --accent: #e25b3a;
+      --accent-dark: #c4472a;
+      --ok: #2f7d5a;
+      --sea: #1a6d8c;
+      --sea-deep: #0e3d52;
+      --sand: #f3e2c4;
+      --gold: #c9a15b;
+      --ticket: #fffaf1;
+      --shadow: 0 18px 40px rgba(27, 36, 48, 0.12);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Outfit, system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    button, .choice {
+      font: inherit;
+      touch-action: manipulation;
+    }
+
+    .app {
+      min-height: 100dvh;
+      width: min(100%, 440px);
+      margin: 0 auto;
+      padding: calc(18px + var(--safe-top)) 18px calc(22px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .step-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+    }
+
+    .progress {
+      height: 6px;
+      background: #e8e1d6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 8%;
+      background: linear-gradient(90deg, #e25b3a, #f0a15a);
+      border-radius: inherit;
+      transition: width 0.45s ease;
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      animation: rise 0.45s ease both;
+    }
+
+    .screen.active { display: flex; flex-direction: column; flex: 1; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1, h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(30px, 8vw, 40px); margin-bottom: 12px; }
+    h2 { font-size: clamp(24px, 6.4vw, 32px); margin-bottom: 10px; }
+
+    .lead, .hint {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    .hint { font-size: 14px; margin-top: 12px; }
+
+    .hero-emoji {
+      font-size: 52px;
+      margin: 8px 0 16px;
+      display: inline-block;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .stack { display: grid; gap: 10px; margin-top: 20px; }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      min-height: 52px;
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(27, 36, 48, 0.18);
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .choice-row {
+      display: grid;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .dodge-arena {
+      position: relative;
+      height: 132px;
+      border: 1.5px dashed var(--line);
+      border-radius: 18px;
+      background: #fbf8f3;
+      overflow: hidden;
+    }
+
+    .runaway {
+      position: absolute;
+      left: 12px;
+      top: 40px;
+      min-width: 108px;
+      z-index: 2;
+    }
+
+    .checks { display: grid; gap: 10px; margin-top: 18px; }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: #fbf8f3;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 54px;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .check .box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid #c9c0b3;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .check.on {
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    .check.on .box {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tile {
+      aspect-ratio: 1;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      background: #fbf8f3;
+      font-size: 34px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .tile.on {
+      border-color: var(--ok);
+      background: #eaf6ef;
+      box-shadow: inset 0 0 0 2px var(--ok);
+    }
+
+    .hold-wrap { margin-top: 22px; }
+
+    .hold-btn {
+      width: 100%;
+      min-height: 64px;
+      border: 0;
+      border-radius: 18px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .hold-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: var(--accent);
+      transition: none;
+    }
+
+    .hold-btn span { position: relative; z-index: 1; }
+
+    .toast {
+      min-height: 22px;
+      margin-top: 12px;
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .loader {
+      margin-top: 28px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .loader-line {
+      height: 10px;
+      border-radius: 999px;
+      background: #ece6dc;
+      overflow: hidden;
+    }
+
+    .loader-line > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #1b2430, #e25b3a);
+      animation: load 2.6s ease forwards;
+    }
+
+    @keyframes load {
+      to { width: 100%; }
+    }
+
+    .scan-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .scan-list li { opacity: 0.35; }
+    .scan-list li.show { opacity: 1; color: var(--ink); }
+
+    /* Finale */
+    body.finale {
+      background:
+        radial-gradient(1200px 500px at 50% -10%, #ffe7b0 0%, transparent 55%),
+        linear-gradient(180deg, #7ec8e3 0%, #d7f0f6 42%, #f6e7c8 100%);
+    }
+
+    body.finale .topbar,
+    body.finale .progress { display: none; }
+
+    .finale-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .finale-title {
+      text-align: center;
+      color: var(--sea-deep);
+    }
+
+    .finale-title p {
+      margin-top: 6px;
+      color: #24586c;
+      font-weight: 500;
+    }
+
+    .ticket {
+      background: var(--ticket);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(14, 61, 82, 0.22);
+      transform-origin: center top;
+      animation: ticketIn 0.8s cubic-bezier(.2,.9,.2,1.15) both;
+      position: relative;
+    }
+
+    @keyframes ticketIn {
+      from { opacity: 0; transform: translateY(40px) rotate(-4deg) scale(0.92); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .ticket-head {
+      background: linear-gradient(135deg, #0e3d52, #1a6d8c);
+      color: #fff;
+      padding: 16px 18px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .airline {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .ticket-head h2 {
+      color: #fff;
+      font-size: 26px;
+      margin: 4px 0 0;
+    }
+
+    .plane-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 18px 8px;
+    }
+
+    .city small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    .city strong {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+
+    .city.to { text-align: right; }
+    .city.to strong { color: var(--sea); }
+
+    .route-mid {
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 10px;
+      padding: 8px 18px 16px;
+    }
+
+    .meta div small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .meta div strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .perforation {
+      position: relative;
+      height: 18px;
+      background:
+        radial-gradient(circle at 0 50%, transparent 9px, var(--ticket) 10px) left / 18px 18px,
+        radial-gradient(circle at 100% 50%, transparent 9px, var(--ticket) 10px) right / 18px 18px;
+    }
+
+    .perforation::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      border-top: 2px dashed #e2d3b8;
+    }
+
+    .stub {
+      padding: 8px 18px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .barcode {
+      height: 46px;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #1b2430 0 2px,
+          transparent 2px 4px,
+          #1b2430 4px 5px,
+          transparent 5px 8px,
+          #1b2430 8px 11px,
+          transparent 11px 13px
+        );
+    }
+
+    .stub-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stamp {
+      position: absolute;
+      right: 16px;
+      bottom: 86px;
+      border: 3px solid #c4472a;
+      color: #c4472a;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transform: rotate(-14deg);
+      opacity: 0;
+      animation: stampIn 0.45s 0.7s ease forwards;
+      background: rgba(255,250,241,0.82);
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    @keyframes stampIn {
+      from { opacity: 0; transform: rotate(-14deg) scale(1.4); }
+      to { opacity: 0.9; transform: rotate(-14deg) scale(1); }
+    }
+
+    .finale-note {
+      text-align: center;
+      color: #24586c;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">?</div>
+        <span>Biuro Dziwnych Spraw</span>
+      </div>
+      <div class="step-pill" id="stepPill">Krok 1/5</div>
+    </header>
+
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+    <main class="stage">
+      <section class="screen active" data-screen="intro">
+        <div class="card">
+          <div class="hero-emoji">🕵️</div>
+          <div class="kicker">Protokół #DS-0105</div>
+          <h1>Chwila. Musimy Cię zweryfikować.</h1>
+          <p class="lead">System wykrył podejrzaną ilość koca, herbaty i westchnień przy oknie. Zanim cokolwiek się wydarzy, przejdź krótką, całkowicie poważną ankietę.</p>
+          <div class="stack">
+            <button class="btn btn-primary" data-next="cold">Zaczynamy tę farsę</button>
+          </div>
+          <p class="hint">Szacowany czas: mniej niż zaparzenie herbaty. Wynik: tajny.</p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="cold">
+        <div class="card">
+          <div class="kicker">Pytanie kontrolne</div>
+          <h2>Czy lubisz zimno?</h2>
+          <p class="lead">Odpowiedz szczerze. Przycisk „Tak” bywa… nieśmiały.</p>
+          <div class="choice-row" id="coldRow">
+            <button class="btn btn-primary" id="noCold">Nie, dziękuję</button>
+            <div class="dodge-arena" id="dodgeArena">
+              <button class="btn btn-ghost runaway" id="yesCold">Tak</button>
+            </div>
+          </div>
+          <p class="toast" id="coldToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="reasons">
+        <div class="card">
+          <div class="kicker">Wielokrotny wybór</div>
+          <h2>Zaznacz, co Cię ostatnio męczy</h2>
+          <p class="lead">Minimum dwa punkty. Im szczerzej, tym lepiej dla nauki. I dla Ciebie.</p>
+          <div class="checks" id="reasonList">
+            <button class="check" type="button"><span class="box"></span>Poniedziałek, który trwa od wtorku</button>
+            <button class="check" type="button"><span class="box"></span>Szare niebo w trybie oszczędzania baterii</button>
+            <button class="check" type="button"><span class="box"></span>Sweter, który gryzie bez ostrzeżenia</button>
+            <button class="check" type="button"><span class="box"></span>Herbata stygnąca w tempie olimpijskim</button>
+            <button class="check" type="button"><span class="box"></span>Serial obejrzany już trzy razy</button>
+          </div>
+          <div class="stack">
+            <button class="btn btn-primary" id="reasonsNext" disabled>Dalej</button>
+          </div>
+          <p class="toast" id="reasonsToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="captcha">
+        <div class="card">
+          <div class="kicker">Test człowieczeństwa</div>
+          <h2>Udowodnij, że nie jesteś pingwinem</h2>
+          <p class="lead">Zaznacz wszystko, co <strong>nie</strong> jest pingwinem. Pingwiny lubią zimno. My już wiemy, że Ty nie.</p>
+          <div class="grid" id="captchaGrid"></div>
+          <div class="stack">
+            <button class="btn btn-primary" id="captchaNext">Sprawdź</button>
+          </div>
+          <p class="toast" id="captchaToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="hold">
+        <div class="card">
+          <div class="kicker">Ostatnia formalność</div>
+          <h2>Przytrzymaj, aż pasek się napełni</h2>
+          <p class="lead">Nie puszczaj. Serio. To bardzo oficjalny przycisk i łatwo się obraża.</p>
+          <div class="hold-wrap">
+            <button class="hold-btn" id="holdBtn" type="button">
+              <i class="hold-fill" id="holdFill"></i>
+              <span id="holdLabel">Przytrzymaj mnie</span>
+            </button>
+          </div>
+          <p class="toast" id="holdToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="scan">
+        <div class="card">
+          <div class="kicker">Analiza</div>
+          <h2>Liczymy Twoje odpowiedzi…</h2>
+          <p class="lead">Proszę nie odświeżać. I nie zgadywać. Zgadywanie psuje dramaturgię.</p>
+          <div class="loader">
+            <div class="loader-line"><i></i></div>
+            <ul class="scan-list" id="scanList">
+              <li>Sprawdzam stosunek do zimy…</li>
+              <li>Mierzę poziom zmęczenia poniedziałkiem…</li>
+              <li>Wykluczam tożsamość pingwina…</li>
+              <li>Wykryto potrzebę słońca… czekaj, tego nie powinno tu być.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="finale">
+        <div class="finale-wrap">
+          <div class="finale-title">
+            <div class="kicker" style="justify-content:center;color:#0e3d52;">Weryfikacja zakończona</div>
+            <h1>Niespodzianka odblokowana</h1>
+            <p>Karta pokładowa jest już wystawiona.</p>
+          </div>
+
+          <article class="ticket" aria-label="Karta pokładowa">
+            <div class="ticket-head">
+              <div>
+                <div class="airline">NIESPODZIANKA AIR</div>
+                <h2>Karta pokładowa</h2>
+              </div>
+              <div class="plane-badge" aria-hidden="true">✈️</div>
+            </div>
+
+            <div class="route">
+              <div class="city">
+                <small>Z</small>
+                <strong>ZIMA</strong>
+              </div>
+              <div class="route-mid" aria-hidden="true">✈</div>
+              <div class="city to">
+                <small>Kierunek</small>
+                <strong>CYPR</strong>
+              </div>
+            </div>
+
+            <div class="meta">
+              <div>
+                <small>Termin</small>
+                <strong>5–8 stycznia</strong>
+              </div>
+              <div>
+                <small>Lot</small>
+                <strong>LOVE 0105</strong>
+              </div>
+              <div>
+                <small>Pasażerka</small>
+                <strong>Dominika Sędzikowska</strong>
+              </div>
+              <div>
+                <small>Miejsce</small>
+                <strong>obok mnie</strong>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <small>Bagaż</small>
+                <strong>dobry humor i okulary przeciwsłoneczne</strong>
+              </div>
+            </div>
+
+            <div class="perforation" aria-hidden="true"></div>
+
+            <div class="stub">
+              <div class="barcode" aria-hidden="true"></div>
+              <div class="stub-row">
+                <span>BRAMKA: UŚMIECH</span>
+                <span>KLASA: RAZEM</span>
+              </div>
+            </div>
+
+            <div class="stamp">Lecimy</div>
+          </article>
+
+          <p class="finale-note">Spakuj dokument i dobry humor. Resztą zajmuję się ja.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const screens = [...document.querySelectorAll(".screen")];
+    const stepPill = document.getElementById("stepPill");
+    const progressBar = document.getElementById("progressBar");
+    const order = ["intro", "cold", "reasons", "captcha", "hold", "scan", "finale"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, hold: 4, scan: 5, finale: 5 };
+
+    function show(name) {
+      screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
+      const step = stepMap[name] || 1;
+      stepPill.textContent = name === "finale" ? "Gotowe" : `Krok ${step}/5`;
+      progressBar.style.width = `${Math.min(100, (order.indexOf(name) / (order.length - 2)) * 100)}%`;
+      if (name === "finale") startFinale();
+      if (name === "scan") runScan();
+    }
+
+    document.querySelectorAll("[data-next]").forEach((btn) => {
+      btn.addEventListener("click", () => show(btn.dataset.next));
+    });
+
+    // Runaway "Tak"
+    const yesCold = document.getElementById("yesCold");
+    const coldRow = document.getElementById("coldRow");
+    const coldToast = document.getElementById("coldToast");
+    let dodges = 0;
+    const dodgeLines = [
+      "Ej. Ten przycisk ma własne zdanie.",
+      "Nadal ucieka. Ciekawe, czemu.",
+      "Może jednak kliknij ten drugi?",
+      "Dobra, złapałaś go. Ale odpowiedź i tak znamy."
+    ];
+
+    const dodgeArena = document.getElementById("dodgeArena");
+
+    function dodge(e) {
+      if (dodges >= 4) return;
+      e.preventDefault();
+      dodges += 1;
+      const arena = dodgeArena.getBoundingClientRect();
+      const btn = yesCold.getBoundingClientRect();
+      const maxX = Math.max(0, arena.width - btn.width - 16);
+      const maxY = Math.max(0, arena.height - btn.height - 16);
+      yesCold.style.left = `${8 + Math.random() * maxX}px`;
+      yesCold.style.top = `${8 + Math.random() * maxY}px`;
+      coldToast.textContent = dodgeLines[Math.min(dodges, dodgeLines.length) - 1];
+      if (navigator.vibrate) navigator.vibrate(18);
+    }
+
+    yesCold.addEventListener("pointerdown", dodge);
+    yesCold.addEventListener("click", (e) => {
+      if (dodges < 4) {
+        e.preventDefault();
+        return;
+      }
+      coldToast.textContent = "Hmm. Podejrzane. Spróbuj jednak „Nie”.";
+    });
+
+    document.getElementById("noCold").addEventListener("click", () => show("reasons"));
+
+    // Reasons
+    const reasonButtons = [...document.querySelectorAll("#reasonList .check")];
+    const reasonsNext = document.getElementById("reasonsNext");
+    const reasonsToast = document.getElementById("reasonsToast");
+
+    function selectedReasons() {
+      return reasonButtons.filter((b) => b.classList.contains("on")).length;
+    }
+
+    reasonButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("on");
+        btn.querySelector(".box").textContent = btn.classList.contains("on") ? "✓" : "";
+        reasonsNext.disabled = selectedReasons() < 2;
+        reasonsToast.textContent = selectedReasons() < 2 ? "Zaznacz przynajmniej dwa. Dla formalności." : "";
+      });
+    });
+
+    reasonsNext.addEventListener("click", () => show("captcha"));
+
+    // Captcha
+    const captchaItems = [
+      { emoji: "🐧", penguin: true },
+      { emoji: "☕", penguin: false },
+      { emoji: "🐧", penguin: true },
+      { emoji: "🛋️", penguin: false },
+      { emoji: "🍕", penguin: false },
+      { emoji: "🐧", penguin: true },
+      { emoji: "🎧", penguin: false },
+      { emoji: "🐧", penguin: true },
+      { emoji: "📚", penguin: false }
+    ];
+    const captchaGrid = document.getElementById("captchaGrid");
+    const captchaToast = document.getElementById("captchaToast");
+
+    captchaItems.forEach((item, i) => {
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "tile";
+      tile.textContent = item.emoji;
+      tile.dataset.penguin = item.penguin ? "1" : "0";
+      tile.setAttribute("aria-label", item.penguin ? "Pingwin" : "Nie pingwin");
+      tile.addEventListener("click", () => tile.classList.toggle("on"));
+      captchaGrid.appendChild(tile);
+    });
+
+    document.getElementById("captchaNext").addEventListener("click", () => {
+      const tiles = [...captchaGrid.children];
+      const ok = tiles.every((tile) => {
+        const should = tile.dataset.penguin === "0";
+        return tile.classList.contains("on") === should;
+      });
+      if (!ok) {
+        captchaToast.textContent = "Prawie. Pingwinów nie ruszamy, resztę zaznacz.";
+        return;
+      }
+      captchaToast.textContent = "";
+      show("hold");
+    });
+
+    // Hold button
+    const holdBtn = document.getElementById("holdBtn");
+    const holdFill = document.getElementById("holdFill");
+    const holdLabel = document.getElementById("holdLabel");
+    const holdToast = document.getElementById("holdToast");
+    let holdStart = 0;
+    let holdRaf = 0;
+    let holdDone = false;
+    const HOLD_MS = 2200;
+
+    function stopHold() {
+      if (holdDone) return;
+      cancelAnimationFrame(holdRaf);
+      if (!holdStart) return;
+      holdStart = 0;
+      holdFill.style.width = "0%";
+      holdLabel.textContent = "Przytrzymaj mnie";
+      holdToast.textContent = "Puściłaś za wcześnie. Przycisk jest urażony, ale wybacza.";
+    }
+
+    function tickHold(now) {
+      const p = Math.min(1, (now - holdStart) / HOLD_MS);
+      holdFill.style.width = `${p * 100}%`;
+      holdLabel.textContent = p < 1 ? "Trzymaj…" : "Gotowe!";
+      if (p >= 1) {
+        holdDone = true;
+        holdStart = 0;
+        holdToast.textContent = "";
+        if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+        show("scan");
+        return;
+      }
+      holdRaf = requestAnimationFrame(tickHold);
+    }
+
+    function startHold(e) {
+      e.preventDefault();
+      holdDone = false;
+      holdToast.textContent = "";
+      holdStart = performance.now();
+      holdBtn.setPointerCapture(e.pointerId);
+      holdRaf = requestAnimationFrame(tickHold);
+    }
+
+    holdBtn.addEventListener("pointerdown", startHold);
+    holdBtn.addEventListener("pointerup", stopHold);
+    holdBtn.addEventListener("pointercancel", stopHold);
+
+    function runScan() {
+      const items = [...document.querySelectorAll("#scanList li")];
+      items.forEach((li) => li.classList.remove("show"));
+      items.forEach((li, i) => {
+        setTimeout(() => li.classList.add("show"), 400 + i * 550);
+      });
+      setTimeout(() => show("finale"), 2800);
+    }
+
+    // Confetti + finale
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let pieces = [];
+    let confettiOn = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+
+    function burst() {
+      const colors = ["#e25b3a", "#f0c36a", "#1a6d8c", "#ffffff", "#f3e2c4", "#2f7d5a"];
+      pieces = Array.from({ length: 140 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: -20 - Math.random() * window.innerHeight * 0.3,
+        r: 4 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4,
+        vy: 2 + Math.random() * 4,
+        a: Math.random() * Math.PI,
+        va: -0.2 + Math.random() * 0.4
+      }));
+      confettiOn = true;
+      loopConfetti();
+    }
+
+    function loopConfetti() {
+      if (!confettiOn) return;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      pieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.a += p.va;
+        p.vy += 0.03;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.a);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+        ctx.restore();
+      });
+      pieces = pieces.filter((p) => p.y < window.innerHeight + 30);
+      if (pieces.length) requestAnimationFrame(loopConfetti);
+      else confettiOn = false;
+    }
+
+    function startFinale() {
+      document.body.classList.add("finale");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", "#7ec8e3");
+      resizeCanvas();
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) burst();
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+  </script>
+</body>
+</html>
