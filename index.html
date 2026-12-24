@@ -819,7 +819,7 @@
         <div class="logo" aria-hidden="true">?</div>
         <span>dla Misi</span>
       </div>
-      <div class="step-pill" id="stepPill">Krok 1/9</div>
+      <div class="step-pill" id="stepPill">Krok 1/11</div>
     </header>
 
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -912,6 +912,36 @@
             <button class="btn btn-ghost" data-when="wrong">Styczeń 2026</button>
           </div>
           <p class="toast" id="whenToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="lake">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>A to gdzie było?</h2>
+          <p class="lead">Tu już nie ma portu. Jest za to woda i góry.</p>
+          <img class="quiz-photo" src="photos/morskie-oko.jpg" alt="Zdjęcie znad jeziora" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-lake="wrong">Znowu Barcelona</button>
+            <button class="btn btn-primary" data-lake="ok">Morskie Oko</button>
+            <button class="btn btn-ghost" data-lake="wrong">Mazury, tylko góry w tle</button>
+          </div>
+          <p class="toast" id="lakeToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="lakeWhen">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>A kiedy byliśmy nad tym jeziorem?</h2>
+          <p class="lead">Miesiąc i rok. Czapka może pomóc, ale nie musi.</p>
+          <img class="quiz-photo" src="photos/morskie-oko.jpg" alt="Zdjęcie znad jeziora" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-lake-when="wrong">Październik 2026</button>
+            <button class="btn btn-primary" data-lake-when="ok">Sierpień 2026</button>
+            <button class="btn btn-ghost" data-lake-when="wrong">Lipiec 2024</button>
+          </div>
+          <p class="toast" id="lakeWhenToast"></p>
         </div>
       </section>
 
@@ -1120,15 +1150,15 @@
     const screens = [...document.querySelectorAll(".screen")];
     const stepPill = document.getElementById("stepPill");
     const progressBar = document.getElementById("progressBar");
-    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
-    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, love: 6, pizza: 7, tea: 8, hold: 9, scan: 9, finale: 9, yesTrip: 9, dinner: 9 };
+    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, love: 8, pizza: 9, tea: 10, hold: 11, scan: 11, finale: 11, yesTrip: 11, dinner: 11 };
 
     function show(name) {
       screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
       const step = stepMap[name] || 1;
       const done = name === "finale" || name === "yesTrip" || name === "dinner";
-      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/9`;
-      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 11) * 100)}%`;
+      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/11`;
+      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 13) * 100)}%`;
       if (name === "finale") startFinale();
       if (name === "scan") runScan();
       if (name === "yesTrip") startYesTrip();
@@ -1255,6 +1285,30 @@
         const toast = document.getElementById("whenToast");
         if (btn.dataset.when === "ok") {
           toast.textContent = "Tak. 23 października 2026, jakoś po 16.";
+          setTimeout(() => show("lake"), 900);
+        } else {
+          toast.textContent = "Nie ten termin. Spróbuj jeszcze raz.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-lake]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("lakeToast");
+        if (btn.dataset.lake === "ok") {
+          toast.textContent = "Tak. Morskie Oko. I ta czapka.";
+          setTimeout(() => show("lakeWhen"), 800);
+        } else {
+          toast.textContent = "Nie. To Tatry, nie Barcelona i nie Mazury.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-lake-when]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("lakeWhenToast");
+        if (btn.dataset.lakeWhen === "ok") {
+          toast.textContent = "Tak. 9 sierpnia 2026, koło 11.";
           setTimeout(() => show("love"), 900);
         } else {
           toast.textContent = "Nie ten termin. Spróbuj jeszcze raz.";
@@ -1456,6 +1510,7 @@
 
     const photos = [
       { src: "photos/barcelona.jpg", cap: "Barcelona, październik 2026" },
+      { src: "photos/morskie-oko.jpg", cap: "Morskie Oko, sierpień 2026" },
       { src: "photos/01.jpg", cap: "" },
       { src: "photos/02.jpg", cap: "" },
       { src: "photos/03.jpg", cap: "" },
