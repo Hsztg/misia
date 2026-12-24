@@ -876,7 +876,7 @@
         <div class="card">
           <div class="kicker">łatwe</div>
           <h2>Które to Twoje zwierzaki?</h2>
-          <p class="lead">Kliknij Lilę, Rocky’ego, Kotka i Kicię. Reszty nie ruszaj.</p>
+          <p class="lead">Kliknij Lilę, Rocky’ego, Kitka i Kitkę. Reszty nie ruszaj.</p>
           <div class="grid" id="captchaGrid"></div>
           <div class="stack">
             <button class="btn btn-primary" id="captchaNext">Sprawdź</button>
@@ -1164,7 +1164,7 @@
             <ul class="scan-list" id="scanList">
               <li>Zimna dalej nie lubisz.</li>
               <li>Studia, nauka, zimna herbata. Klasyka.</li>
-              <li>Lila, Rocky, Kotek i Kicia się zgadzają.</li>
+              <li>Lila, Rocky, Kitek i Kitka się zgadzają.</li>
               <li>Pizza z Salerno też. No i dobra.</li>
             </ul>
           </div>
@@ -1394,9 +1394,9 @@
       { emoji: "🐧", name: "Pingwin", pet: false },
       { emoji: "🐕", name: "Rocky", pet: true },
       { emoji: "🦊", name: "Lis", pet: false },
-      { emoji: "🐱", name: "Kotek", pet: true },
+      { emoji: "🐱", name: "Kitek", pet: true },
       { emoji: "🐸", name: "Żaba", pet: false },
-      { emoji: "🐈", name: "Kicia", pet: true },
+      { emoji: "🐈", name: "Kitka", pet: true },
       { emoji: "🦄", name: "Jednorożec", pet: false },
       { emoji: "🐻", name: "Miś", pet: false }
     ];
@@ -1421,7 +1421,7 @@
         return tile.classList.contains("on") === should;
       });
       if (!ok) {
-        captchaToast.textContent = "Nie to. Tylko Lila, Rocky, Kotek i Kicia.";
+        captchaToast.textContent = "Nie to. Tylko Lila, Rocky, Kitek i Kitka.";
         return;
       }
       captchaToast.textContent = "";
