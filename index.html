@@ -819,7 +819,7 @@
         <div class="logo" aria-hidden="true">?</div>
         <span>dla Misi</span>
       </div>
-      <div class="step-pill" id="stepPill">Krok 1/19</div>
+      <div class="step-pill" id="stepPill">Krok 1/20</div>
     </header>
 
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -1065,6 +1065,21 @@
         </div>
       </section>
 
+      <section class="screen" data-screen="brzozow">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>Gdzie było zrobione to zdjęcie?</h2>
+          <p class="lead">Wianek, łąka i selfie. Miejsce trzeba pamiętać.</p>
+          <img class="quiz-photo" src="photos/brzozow.jpg" alt="Zdjęcie z wiankiem" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-brzozow="wrong">Zakopane</button>
+            <button class="btn btn-ghost" data-brzozow="ok">Brzozów</button>
+            <button class="btn btn-ghost" data-brzozow="wrong">Kraków</button>
+          </div>
+          <p class="toast" id="brzozowToast"></p>
+        </div>
+      </section>
+
       <section class="screen" data-screen="love">
         <div class="card">
           <div class="kicker">ważne</div>
@@ -1280,15 +1295,15 @@
     const screens = [...document.querySelectorAll(".screen")];
     const stepPill = document.getElementById("stepPill");
     const progressBar = document.getElementById("progressBar");
-    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "madera", "maderaWhen", "cabo", "caboWhen", "sylwester", "milena", "salerno", "energylandia", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
-    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, madera: 8, maderaWhen: 9, cabo: 10, caboWhen: 11, sylwester: 12, milena: 13, salerno: 14, energylandia: 15, love: 16, pizza: 17, tea: 18, hold: 19, scan: 19, finale: 19, yesTrip: 19, dinner: 19 };
+    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "madera", "maderaWhen", "cabo", "caboWhen", "sylwester", "milena", "salerno", "energylandia", "brzozow", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, madera: 8, maderaWhen: 9, cabo: 10, caboWhen: 11, sylwester: 12, milena: 13, salerno: 14, energylandia: 15, brzozow: 16, love: 17, pizza: 18, tea: 19, hold: 20, scan: 20, finale: 20, yesTrip: 20, dinner: 20 };
 
     function show(name) {
       screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
       const step = stepMap[name] || 1;
       const done = name === "finale" || name === "yesTrip" || name === "dinner";
-      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/19`;
-      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 21) * 100)}%`;
+      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/20`;
+      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 22) * 100)}%`;
       if (name === "finale") startFinale();
       if (name === "scan") runScan();
       if (name === "yesTrip") startYesTrip();
@@ -1535,9 +1550,21 @@
         const toast = document.getElementById("energyToast");
         if (btn.dataset.energy === "ok") {
           toast.textContent = "Tak. Energylandia. I ten buziak.";
-          setTimeout(() => show("love"), 900);
+          setTimeout(() => show("brzozow"), 900);
         } else {
           toast.textContent = "Nie. To nie Legendia i nie Majaland.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-brzozow]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("brzozowToast");
+        if (btn.dataset.brzozow === "ok") {
+          toast.textContent = "Tak. Brzozów. I ten wianek.";
+          setTimeout(() => show("love"), 900);
+        } else {
+          toast.textContent = "Nie. To nie Zakopane i nie Kraków.";
         }
       });
     });
@@ -1755,7 +1782,7 @@
       { src: "photos/12.jpg", cap: "" },
       { src: "photos/13.jpg", cap: "" },
       { src: "photos/energylandia.jpg", cap: "Energylandia" },
-      { src: "photos/15.jpg", cap: "" },
+      { src: "photos/brzozow.jpg", cap: "Brzozów, czerwiec 2025" },
       { src: "photos/16.jpg", cap: "" },
       { src: "photos/17.jpg", cap: "" },
       { src: "photos/18.jpg", cap: "" },
