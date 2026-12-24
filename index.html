@@ -819,7 +819,7 @@
         <div class="logo" aria-hidden="true">?</div>
         <span>dla Misi</span>
       </div>
-      <div class="step-pill" id="stepPill">Krok 1/11</div>
+      <div class="step-pill" id="stepPill">Krok 1/13</div>
     </header>
 
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -942,6 +942,36 @@
             <button class="btn btn-ghost" data-lake-when="wrong">Lipiec 2024</button>
           </div>
           <p class="toast" id="lakeWhenToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="madera">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>A tu gdzie staliśmy nad chmurami?</h2>
+          <p class="lead">Góry są, morza nie widać, za to chmury jak dywan.</p>
+          <img class="quiz-photo" src="photos/madera.jpg" alt="Zdjęcie nad chmurami" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-madera="wrong">Znowu Tatry</button>
+            <button class="btn btn-primary" data-madera="ok">Madera, Bica da Cana</button>
+            <button class="btn btn-ghost" data-madera="wrong">Alpy, tylko cieplej</button>
+          </div>
+          <p class="toast" id="maderaToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="maderaWhen">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>A kiedy byliśmy na Maderze?</h2>
+          <p class="lead">Miesiąc i rok. Czapka z daszkiem nic tu nie podpowie.</p>
+          <img class="quiz-photo" src="photos/madera.jpg" alt="Zdjęcie nad chmurami" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-madera-when="wrong">Sierpień 2026</button>
+            <button class="btn btn-primary" data-madera-when="ok">Marzec 2026</button>
+            <button class="btn btn-ghost" data-madera-when="wrong">Październik 2025</button>
+          </div>
+          <p class="toast" id="maderaWhenToast"></p>
         </div>
       </section>
 
@@ -1150,15 +1180,15 @@
     const screens = [...document.querySelectorAll(".screen")];
     const stepPill = document.getElementById("stepPill");
     const progressBar = document.getElementById("progressBar");
-    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
-    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, love: 8, pizza: 9, tea: 10, hold: 11, scan: 11, finale: 11, yesTrip: 11, dinner: 11 };
+    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "madera", "maderaWhen", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, madera: 8, maderaWhen: 9, love: 10, pizza: 11, tea: 12, hold: 13, scan: 13, finale: 13, yesTrip: 13, dinner: 13 };
 
     function show(name) {
       screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
       const step = stepMap[name] || 1;
       const done = name === "finale" || name === "yesTrip" || name === "dinner";
-      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/11`;
-      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 13) * 100)}%`;
+      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/13`;
+      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 15) * 100)}%`;
       if (name === "finale") startFinale();
       if (name === "scan") runScan();
       if (name === "yesTrip") startYesTrip();
@@ -1309,6 +1339,30 @@
         const toast = document.getElementById("lakeWhenToast");
         if (btn.dataset.lakeWhen === "ok") {
           toast.textContent = "Tak. 9 sierpnia 2026, koło 11.";
+          setTimeout(() => show("madera"), 900);
+        } else {
+          toast.textContent = "Nie ten termin. Spróbuj jeszcze raz.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-madera]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("maderaToast");
+        if (btn.dataset.madera === "ok") {
+          toast.textContent = "Tak. Madera. I te chmury pod nogami.";
+          setTimeout(() => show("maderaWhen"), 800);
+        } else {
+          toast.textContent = "Nie. To nie Tatry i nie Alpy.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-madera-when]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("maderaWhenToast");
+        if (btn.dataset.maderaWhen === "ok") {
+          toast.textContent = "Tak. 1 marca 2026, jakoś po 17.";
           setTimeout(() => show("love"), 900);
         } else {
           toast.textContent = "Nie ten termin. Spróbuj jeszcze raz.";
@@ -1511,6 +1565,7 @@
     const photos = [
       { src: "photos/barcelona.jpg", cap: "Barcelona, październik 2026" },
       { src: "photos/morskie-oko.jpg", cap: "Morskie Oko, sierpień 2026" },
+      { src: "photos/madera.jpg", cap: "Madera, marzec 2026" },
       { src: "photos/01.jpg", cap: "" },
       { src: "photos/02.jpg", cap: "" },
       { src: "photos/03.jpg", cap: "" },
