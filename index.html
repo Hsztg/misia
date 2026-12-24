@@ -819,7 +819,7 @@
         <div class="logo" aria-hidden="true">?</div>
         <span>dla Misi</span>
       </div>
-      <div class="step-pill" id="stepPill">Krok 1/13</div>
+      <div class="step-pill" id="stepPill">Krok 1/15</div>
     </header>
 
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -972,6 +972,36 @@
             <button class="btn btn-ghost" data-madera-when="wrong">Październik 2025</button>
           </div>
           <p class="toast" id="maderaWhenToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="cabo">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>A to gdzie było, już nad oceanem?</h2>
+          <p class="lead">Tu widać miasto w dole i klif. I okulary, w których widać pół Madery.</p>
+          <img class="quiz-photo" src="photos/cabo-girao.jpg" alt="Zdjęcie nad oceanem" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-cabo="wrong">Znowu Bica da Cana</button>
+            <button class="btn btn-primary" data-cabo="ok">Cabo Girão, Câmara de Lobos</button>
+            <button class="btn btn-ghost" data-cabo="wrong">Klify w Irlandii</button>
+          </div>
+          <p class="toast" id="caboToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="caboWhen">
+        <div class="card">
+          <div class="kicker">zdjęcie</div>
+          <h2>A kiedy byliśmy na Cabo Girão?</h2>
+          <p class="lead">Miesiąc i rok. To było chwilę przed tamtymi chmurami.</p>
+          <img class="quiz-photo" src="photos/cabo-girao.jpg" alt="Zdjęcie nad oceanem" />
+          <div class="stack">
+            <button class="btn btn-ghost" data-cabo-when="wrong">Marzec 2026</button>
+            <button class="btn btn-primary" data-cabo-when="ok">Luty 2026</button>
+            <button class="btn btn-ghost" data-cabo-when="wrong">Sierpień 2025</button>
+          </div>
+          <p class="toast" id="caboWhenToast"></p>
         </div>
       </section>
 
@@ -1180,15 +1210,15 @@
     const screens = [...document.querySelectorAll(".screen")];
     const stepPill = document.getElementById("stepPill");
     const progressBar = document.getElementById("progressBar");
-    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "madera", "maderaWhen", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
-    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, madera: 8, maderaWhen: 9, love: 10, pizza: 11, tea: 12, hold: 13, scan: 13, finale: 13, yesTrip: 13, dinner: 13 };
+    const order = ["intro", "cold", "reasons", "captcha", "place", "when", "lake", "lakeWhen", "madera", "maderaWhen", "cabo", "caboWhen", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, place: 4, when: 5, lake: 6, lakeWhen: 7, madera: 8, maderaWhen: 9, cabo: 10, caboWhen: 11, love: 12, pizza: 13, tea: 14, hold: 15, scan: 15, finale: 15, yesTrip: 15, dinner: 15 };
 
     function show(name) {
       screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
       const step = stepMap[name] || 1;
       const done = name === "finale" || name === "yesTrip" || name === "dinner";
-      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/13`;
-      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 15) * 100)}%`;
+      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/15`;
+      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 17) * 100)}%`;
       if (name === "finale") startFinale();
       if (name === "scan") runScan();
       if (name === "yesTrip") startYesTrip();
@@ -1363,6 +1393,30 @@
         const toast = document.getElementById("maderaWhenToast");
         if (btn.dataset.maderaWhen === "ok") {
           toast.textContent = "Tak. 1 marca 2026, jakoś po 17.";
+          setTimeout(() => show("cabo"), 900);
+        } else {
+          toast.textContent = "Nie ten termin. Spróbuj jeszcze raz.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-cabo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("caboToast");
+        if (btn.dataset.cabo === "ok") {
+          toast.textContent = "Tak. Cabo Girão. I te okulary.";
+          setTimeout(() => show("caboWhen"), 800);
+        } else {
+          toast.textContent = "Nie. To inny klif, nie Bica da Cana i nie Irlandia.";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-cabo-when]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const toast = document.getElementById("caboWhenToast");
+        if (btn.dataset.caboWhen === "ok") {
+          toast.textContent = "Tak. 26 lutego 2026, koło 18:45.";
           setTimeout(() => show("love"), 900);
         } else {
           toast.textContent = "Nie ten termin. Spróbuj jeszcze raz.";
@@ -1566,6 +1620,7 @@
       { src: "photos/barcelona.jpg", cap: "Barcelona, październik 2026" },
       { src: "photos/morskie-oko.jpg", cap: "Morskie Oko, sierpień 2026" },
       { src: "photos/madera.jpg", cap: "Madera, marzec 2026" },
+      { src: "photos/cabo-girao.jpg", cap: "Cabo Girão, luty 2026" },
       { src: "photos/01.jpg", cap: "" },
       { src: "photos/02.jpg", cap: "" },
       { src: "photos/03.jpg", cap: "" },
