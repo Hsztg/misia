@@ -184,6 +184,7 @@
     }
 
     .stack { display: grid; gap: 10px; margin-top: 20px; }
+    [hidden] { display: none !important; }
 
     .btn {
       appearance: none;
@@ -722,7 +723,7 @@
         <div class="logo" aria-hidden="true">?</div>
         <span>Biuro Spraw Misi</span>
       </div>
-      <div class="step-pill" id="stepPill">Krok 1/5</div>
+      <div class="step-pill" id="stepPill">Krok 1/7</div>
     </header>
 
     <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -785,6 +786,50 @@
             <button class="btn btn-primary" id="captchaNext">Sprawdź</button>
           </div>
           <p class="toast" id="captchaToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="love">
+        <div class="card">
+          <div class="kicker">Pytanie bardzo oficjalne</div>
+          <h2>Misia, czy mnie kochasz?</h2>
+          <p class="lead">Odpowiedz szczerze. Przycisk „Nie” ma zakaz wjazdu i będzie uciekał.</p>
+          <div class="choice-row">
+            <button class="btn btn-primary" id="yesLove">Tak, oczywiście</button>
+            <div class="dodge-arena" id="loveArena">
+              <button class="btn btn-ghost runaway" id="noLove">Nie</button>
+            </div>
+          </div>
+          <p class="toast" id="loveToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="pizza">
+        <div class="card">
+          <div class="kicker">Pytanie podchwytliwe</div>
+          <h2>Słodziaczku, czy pizza z Salerno jest ważniejsza ode mnie?</h2>
+          <p class="lead">To pytanie z haczykiem. Obie odpowiedzi są podejrzane.</p>
+          <div class="stack">
+            <button class="btn btn-ghost" id="pizzaYes">Tak, pizza wygrywa</button>
+            <button class="btn btn-primary" id="pizzaNo">Nie, Ty wygrywasz</button>
+          </div>
+          <p class="toast" id="pizzaToast"></p>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="tea">
+        <div class="card">
+          <div class="kicker">Kontrola nawyków</div>
+          <h2>Pszczółko, oddasz mi ostatni łyk herbaty?</h2>
+          <p class="lead">Kliknij szczerze. Albo chociaż zabawnie.</p>
+          <div class="stack">
+            <button class="btn btn-primary" id="teaYes">Tak, bo Cię lubię</button>
+            <button class="btn btn-ghost" id="teaNo">Nie ma mowy</button>
+          </div>
+          <p class="toast" id="teaToast"></p>
+          <div class="stack" id="teaNextWrap" hidden>
+            <button class="btn btn-primary" id="teaNext">No dobra, dalej</button>
+          </div>
         </div>
       </section>
 
@@ -943,15 +988,15 @@
     const screens = [...document.querySelectorAll(".screen")];
     const stepPill = document.getElementById("stepPill");
     const progressBar = document.getElementById("progressBar");
-    const order = ["intro", "cold", "reasons", "captcha", "hold", "scan", "finale", "yesTrip", "dinner"];
-    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, hold: 4, scan: 5, finale: 5, yesTrip: 5, dinner: 5 };
+    const order = ["intro", "cold", "reasons", "captcha", "love", "pizza", "tea", "hold", "scan", "finale", "yesTrip", "dinner"];
+    const stepMap = { intro: 1, cold: 1, reasons: 2, captcha: 3, love: 4, pizza: 5, tea: 6, hold: 7, scan: 7, finale: 7, yesTrip: 7, dinner: 7 };
 
     function show(name) {
       screens.forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
       const step = stepMap[name] || 1;
       const done = name === "finale" || name === "yesTrip" || name === "dinner";
-      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/5`;
-      progressBar.style.width = `${Math.min(100, (order.indexOf(name) / (order.length - 2)) * 100)}%`;
+      stepPill.textContent = done ? "Gotowe" : `Krok ${step}/7`;
+      progressBar.style.width = `${Math.min(100, (Math.max(order.indexOf(name), 0) / 9) * 100)}%`;
       if (name === "finale") startFinale();
       if (name === "scan") runScan();
       if (name === "yesTrip") startYesTrip();
@@ -1058,8 +1103,69 @@
         return;
       }
       captchaToast.textContent = "";
-      show("hold");
+      show("love");
     });
+
+    const noLove = document.getElementById("noLove");
+    const loveArena = document.getElementById("loveArena");
+    const loveToast = document.getElementById("loveToast");
+    let loveDodges = 0;
+    const loveLines = [
+      "Ej. Tego przycisku nie ma w ofercie.",
+      "Nie ucieka, bo zna prawidłową odpowiedź.",
+      "Myszko, nawet nie próbuj. Serce ma firewall.",
+      "Dobra, złapałaś go. Ale i tak zamieniam to na Tak."
+    ];
+
+    function dodgeLove(e) {
+      e.preventDefault();
+      loveDodges += 1;
+      if (loveDodges >= 4) {
+        noLove.textContent = "Tak";
+        loveToast.textContent = loveLines[3];
+        return;
+      }
+      const arena = loveArena.getBoundingClientRect();
+      const btn = noLove.getBoundingClientRect();
+      const maxX = Math.max(0, arena.width - btn.width - 16);
+      const maxY = Math.max(0, arena.height - btn.height - 16);
+      noLove.style.left = `${8 + Math.random() * maxX}px`;
+      noLove.style.top = `${8 + Math.random() * maxY}px`;
+      loveToast.textContent = loveLines[loveDodges - 1];
+      if (navigator.vibrate) navigator.vibrate(18);
+    }
+
+    noLove.addEventListener("pointerdown", dodgeLove);
+    noLove.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (loveDodges >= 4) {
+        loveToast.textContent = "Widzisz? Nawet „Nie” nauczyło się mówić „Tak”.";
+        setTimeout(() => show("pizza"), 700);
+      }
+    });
+    document.getElementById("yesLove").addEventListener("click", () => show("pizza"));
+
+    const pizzaToast = document.getElementById("pizzaToast");
+    document.getElementById("pizzaYes").addEventListener("click", () => {
+      pizzaToast.textContent = "Rozumiem. Pizza z plaży to poważna konkurencja. I tak wygrywasz Ty… prawie.";
+      setTimeout(() => show("tea"), 1100);
+    });
+    document.getElementById("pizzaNo").addEventListener("click", () => {
+      pizzaToast.textContent = "Kłamczuszka. Ale słodka. Zapisuję to jako Tak dla mnie.";
+      setTimeout(() => show("tea"), 1100);
+    });
+
+    const teaToast = document.getElementById("teaToast");
+    const teaNextWrap = document.getElementById("teaNextWrap");
+    document.getElementById("teaYes").addEventListener("click", () => {
+      teaToast.textContent = "Oświadczyny przyjęte. Herbata może być zazdrosna.";
+      teaNextWrap.hidden = false;
+    });
+    document.getElementById("teaNo").addEventListener("click", () => {
+      teaToast.textContent = "Szok. Zdrada przy filiżance. Na szczęście nadal Cię lubię.";
+      teaNextWrap.hidden = false;
+    });
+    document.getElementById("teaNext").addEventListener("click", () => show("hold"));
 
     // Hold button
     const holdBtn = document.getElementById("holdBtn");
