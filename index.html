@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1b2430" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Krótka kontrola dla Misi</title>
+  <title>Dla Misi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -147,8 +147,8 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      text-transform: none;
       color: var(--accent);
       margin-bottom: 10px;
     }
@@ -721,7 +721,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="logo" aria-hidden="true">?</div>
-        <span>Biuro Spraw Misi</span>
+        <span>dla Misi</span>
       </div>
       <div class="step-pill" id="stepPill">Krok 1/7</div>
     </header>
@@ -732,23 +732,23 @@
       <section class="screen active" data-screen="intro">
         <div class="card">
           <div class="hero-emoji">🧸</div>
-          <div class="kicker">Protokół #MISIA-0105</div>
-          <h1>Misiaczku, chwila. Musimy Cię sprawdzić.</h1>
-          <p class="lead">System wykrył za dużo nauki, za mało herbaty i podejrzanie dużo zimna. Zanim cokolwiek się wydarzy, przejdź krótką, całkowicie poważną kontrolę.</p>
+          <div class="kicker">ej</div>
+          <h1>Misia, mam do Ciebie kilka pytań.</h1>
+          <p class="lead">Nic trudnego. Po prostu klikaj, zaraz będzie wiadomo o co chodzi.</p>
           <div class="stack">
-            <button class="btn btn-primary" data-next="cold">Dobra, pszczółko, zaczynamy</button>
+            <button class="btn btn-primary" data-next="cold">No dobra</button>
           </div>
-          <p class="hint">Szacowany czas: mniej niż zaparzenie herbaty. Wynik i tak znamy.</p>
+          <p class="hint">Szybko będzie.</p>
         </div>
       </section>
 
       <section class="screen" data-screen="cold">
         <div class="card">
-          <div class="kicker">Pytanie kontrolne</div>
-          <h2>Pszczółko, czy Ty lubisz zimno?</h2>
-          <p class="lead">Odpowiedz szczerze. Przycisk „Tak” wie, że kłamiesz, więc ucieka.</p>
+          <div class="kicker">pytanie</div>
+          <h2>Lubisz zimno?</h2>
+          <p class="lead">No bo ja wiem, że nie. Ale i tak zapytam.</p>
           <div class="choice-row" id="coldRow">
-            <button class="btn btn-primary" id="noCold">Nie, misiaczku, nigdy</button>
+            <button class="btn btn-primary" id="noCold">Nie no</button>
             <div class="dodge-arena" id="dodgeArena">
               <button class="btn btn-ghost runaway" id="yesCold">Tak</button>
             </div>
@@ -759,15 +759,15 @@
 
       <section class="screen" data-screen="reasons">
         <div class="card">
-          <div class="kicker">Wielokrotny wybór</div>
-          <h2>Słodziaczku, zaznacz co Cię męczy</h2>
-          <p class="lead">Minimum dwa punkty. Studia i tak pewnie wejdą same.</p>
+          <div class="kicker">szczerze</div>
+          <h2>Co Cię ostatnio męczy?</h2>
+          <p class="lead">Zaznacz chociaż dwa. Studia pewnie i tak wlecą.</p>
           <div class="checks" id="reasonList">
-            <button class="check" type="button"><span class="box"></span>Studia, które nie znają słowa „przerwa”</button>
-            <button class="check" type="button"><span class="box"></span>Nauka, która wchodzi bez pukania</button>
-            <button class="check" type="button"><span class="box"></span>Zimno, które zawsze wygrywa z Tobą</button>
-            <button class="check" type="button"><span class="box"></span>Herbata stygnąca, zanim zdążysz usiąść</button>
-            <button class="check" type="button"><span class="box"></span>Prison Break, którego jeszcze nie dokończyliśmy</button>
+            <button class="check" type="button"><span class="box"></span>Studia</button>
+            <button class="check" type="button"><span class="box"></span>Nauka bez końca</button>
+            <button class="check" type="button"><span class="box"></span>Jak jest zimno</button>
+            <button class="check" type="button"><span class="box"></span>Herbata, która zdąży wystygnąć</button>
+            <button class="check" type="button"><span class="box"></span>Prison Break, którego dalej nie skończyliśmy</button>
           </div>
           <div class="stack">
             <button class="btn btn-primary" id="reasonsNext" disabled>Dalej</button>
@@ -778,9 +778,9 @@
 
       <section class="screen" data-screen="captcha">
         <div class="card">
-          <div class="kicker">Test stada</div>
-          <h2>Myszko, rozpoznaj swoje zwierzaki</h2>
-          <p class="lead">Zaznacz tylko domowników: Lilę, Rocky’ego, Kotka i Kicię. Reszta to przypadkowi goście.</p>
+          <div class="kicker">łatwe</div>
+          <h2>Które to Twoje zwierzaki?</h2>
+          <p class="lead">Kliknij Lilę, Rocky’ego, Kotka i Kicię. Reszty nie ruszaj.</p>
           <div class="grid" id="captchaGrid"></div>
           <div class="stack">
             <button class="btn btn-primary" id="captchaNext">Sprawdź</button>
@@ -791,9 +791,9 @@
 
       <section class="screen" data-screen="love">
         <div class="card">
-          <div class="kicker">Pytanie bardzo oficjalne</div>
-          <h2>Misia, czy mnie kochasz?</h2>
-          <p class="lead">Odpowiedz szczerze. Przycisk „Nie” ma zakaz wjazdu i będzie uciekał.</p>
+          <div class="kicker">ważne</div>
+          <h2>Kochasz mnie?</h2>
+          <p class="lead">„Nie” i tak nie klikniesz. Próbowałem to ustawić.</p>
           <div class="choice-row">
             <button class="btn btn-primary" id="yesLove">Tak, oczywiście</button>
             <div class="dodge-arena" id="loveArena">
@@ -806,12 +806,12 @@
 
       <section class="screen" data-screen="pizza">
         <div class="card">
-          <div class="kicker">Pytanie podchwytliwe</div>
-          <h2>Słodziaczku, czy pizza z Salerno jest ważniejsza ode mnie?</h2>
-          <p class="lead">To pytanie z haczykiem. Obie odpowiedzi są podejrzane.</p>
+          <div class="kicker">podchwytliwe</div>
+          <h2>Pizza z Salerno czy ja?</h2>
+          <p class="lead">Wiem, że to trochę podłe pytanie.</p>
           <div class="stack">
-            <button class="btn btn-ghost" id="pizzaYes">Tak, pizza wygrywa</button>
-            <button class="btn btn-primary" id="pizzaNo">Nie, Ty wygrywasz</button>
+            <button class="btn btn-ghost" id="pizzaYes">Pizza</button>
+            <button class="btn btn-primary" id="pizzaNo">Ty</button>
           </div>
           <p class="toast" id="pizzaToast"></p>
         </div>
@@ -819,12 +819,12 @@
 
       <section class="screen" data-screen="tea">
         <div class="card">
-          <div class="kicker">Kontrola nawyków</div>
-          <h2>Pszczółko, oddasz mi ostatni łyk herbaty?</h2>
-          <p class="lead">Kliknij szczerze. Albo chociaż zabawnie.</p>
+          <div class="kicker">herbata</div>
+          <h2>Dasz mi łyka herbaty?</h2>
+          <p class="lead">Ostatniego. Albo chociaż udawaj.</p>
           <div class="stack">
-            <button class="btn btn-primary" id="teaYes">Tak, bo Cię lubię</button>
-            <button class="btn btn-ghost" id="teaNo">Nie ma mowy</button>
+            <button class="btn btn-primary" id="teaYes">No dam</button>
+            <button class="btn btn-ghost" id="teaNo">Nie ma szans</button>
           </div>
           <p class="toast" id="teaToast"></p>
           <div class="stack" id="teaNextWrap" hidden>
@@ -835,9 +835,9 @@
 
       <section class="screen" data-screen="hold">
         <div class="card">
-          <div class="kicker">Ostatnia formalność</div>
-          <h2>Piękna, przytrzymaj aż pasek się napełni</h2>
-          <p class="lead">Nie puszczaj. To oficjalny przycisk i łatwo się obraża. Jak herbata bez cukru.</p>
+          <div class="kicker">ostatnie</div>
+          <h2>Przytrzymaj ten przycisk chwilę</h2>
+          <p class="lead">Nie puszczaj, bo trzeba będzie od nowa.</p>
           <div class="hold-wrap">
             <button class="hold-btn" id="holdBtn" type="button">
               <i class="hold-fill" id="holdFill"></i>
@@ -850,16 +850,16 @@
 
       <section class="screen" data-screen="scan">
         <div class="card">
-          <div class="kicker">Analiza</div>
-          <h2>Liczymy odpowiedzi Misi…</h2>
-          <p class="lead">Proszę nie odświeżać. I nie zgadywać. Zgadywanie psuje dramaturgię.</p>
+          <div class="kicker">chwila</div>
+          <h2>Patrzę, co naklikałaś…</h2>
+          <p class="lead">Nie odświeżaj, bo się zgubię.</p>
           <div class="loader">
             <div class="loader-line"><i></i></div>
             <ul class="scan-list" id="scanList">
-              <li>Sprawdzam, czy Misia nadal nienawidzi zimna…</li>
-              <li>Liczą się studia, nauka i wystygła herbata…</li>
-              <li>Meldują się Lila, Rocky, Kotek i Kicia…</li>
-              <li>Wykryto ochotę na pizzę z Salerno… i trochę słońca.</li>
+              <li>Zimna dalej nie lubisz.</li>
+              <li>Studia, nauka, zimna herbata. Klasyka.</li>
+              <li>Lila, Rocky, Kotek i Kicia się zgadzają.</li>
+              <li>Pizza z Salerno też. No i dobra.</li>
             </ul>
           </div>
         </div>
@@ -868,9 +868,9 @@
       <section class="screen" data-screen="finale">
         <div class="finale-wrap">
           <div class="finale-title">
-            <div class="kicker" style="justify-content:center;color:#0e3d52;">Kontrola zakończona</div>
-            <h1>Misia, bilet jest już wystawiony</h1>
-            <p>Resztę ogarniam ja. Ty tylko weź dobry humor.</p>
+            <div class="kicker" style="justify-content:center;color:#0e3d52;">koniec pytań</div>
+            <h1>Misia, masz tu bilet</h1>
+            <p>Resztę ogarniam ja.</p>
           </div>
 
           <article class="ticket" aria-label="Karta pokładowa">
@@ -930,14 +930,14 @@
             <div class="stamp">Lecimy</div>
           </article>
 
-          <p class="finale-note">Misiaczku, spakuj dokument. Herbatę, słońce i pizzę z plaży biorę na siebie.</p>
+          <p class="finale-note">Spakuj dokument. Resztą się zajmę.</p>
 
           <div class="decision">
-            <h2>Misia, czy to dobry pomysł?</h2>
-            <p>Wiem, że wcześniej mówiłaś, że nie. I tak chcę usłyszeć, co myślisz teraz, kiedy bilet już leży przed Tobą.</p>
+            <h2>I co, dalej uważasz, że to słaby pomysł?</h2>
+            <p>Wcześniej mówiłaś, że nie. Chcę wiedzieć, co myślisz teraz.</p>
             <div class="stack">
-              <button class="btn btn-primary" id="ideaYes">Tak, to dobry pomysł</button>
-              <button class="btn btn-ghost" id="ideaNo">Nie, to zły pomysł</button>
+              <button class="btn btn-primary" id="ideaYes">Dobra, jedziemy</button>
+              <button class="btn btn-ghost" id="ideaNo">Nie, to słaby pomysł</button>
             </div>
           </div>
         </div>
@@ -947,8 +947,8 @@
         <div class="finale-wrap">
           <div class="yes-card">
             <div class="hero-emoji">☀️</div>
-            <h1>To lecimy, misiaczku</h1>
-            <p>Bilet zostaje. Miejsce nadal obok mnie, a resztę biorę na siebie.</p>
+            <h1>No to jedziemy</h1>
+            <p>Miejsce obok mnie. Resztę biorę na siebie.</p>
           </div>
         </div>
       </section>
@@ -957,9 +957,9 @@
         <div class="finale-wrap">
           <article class="dinner-card">
             <div class="candle" aria-hidden="true">🕯️</div>
-            <div class="kicker">Plan B, ale piękny</div>
-            <h1>To zapraszam Cię na kolację w ciemności</h1>
-            <p>Skoro Cypr to według Ciebie zły pomysł, zmieniam atrakcję. Kolacja w ciemności: jesz, nie widząc talerza, a kelnerzy prowadzą Cię przez smaki.</p>
+            <div class="kicker">to może to</div>
+            <h1>To chodźmy na kolację w ciemności</h1>
+            <p>Jak Cypr dalej Ci nie siedzi, to mam inny plan. Kolacja w ciemności. Jesz i nie widzisz, co masz na talerzu.</p>
             <div class="dinner-meta">
               <div>
                 <small>Zaproszona</small>
@@ -975,7 +975,7 @@
               </div>
               <div>
                 <small>Zasada</small>
-                <strong>telefon do kieszeni, oczy zamknięte na światło, otwarte na smak</strong>
+                <strong>telefon schowany, światło zgaszone</strong>
               </div>
             </div>
           </article>
@@ -1013,10 +1013,10 @@
     const coldToast = document.getElementById("coldToast");
     let dodges = 0;
     const dodgeLines = [
-      "Ej, pszczółko. Ten przycisk zna Cię lepiej.",
-      "Nadal ucieka. Zimno? Ty? No błagam.",
-      "Myszko, kliknij ten drugi. Tam jest prawda.",
-      "Dobra, słodziaczku, złapałaś go. Ale odpowiedź i tak znamy."
+      "No i uciekł.",
+      "Dalej ucieka. Dziwne, co?",
+      "Kliknij to drugie.",
+      "Dobra, złapałaś. I tak wiem, że nie lubisz zimna."
     ];
 
     const dodgeArena = document.getElementById("dodgeArena");
@@ -1041,7 +1041,7 @@
         e.preventDefault();
         return;
       }
-      coldToast.textContent = "Hmm. Podejrzane, piękna. Spróbuj jednak „Nie”.";
+      coldToast.textContent = "Serio? Kliknij Nie.";
     });
 
     document.getElementById("noCold").addEventListener("click", () => show("reasons"));
@@ -1060,7 +1060,7 @@
         btn.classList.toggle("on");
         btn.querySelector(".box").textContent = btn.classList.contains("on") ? "✓" : "";
         reasonsNext.disabled = selectedReasons() < 2;
-        reasonsToast.textContent = selectedReasons() < 2 ? "Zaznacz przynajmniej dwa, misiaczku." : "";
+        reasonsToast.textContent = selectedReasons() < 2 ? "Zaznacz chociaż dwa." : "";
       });
     });
 
@@ -1099,7 +1099,7 @@
         return tile.classList.contains("on") === should;
       });
       if (!ok) {
-        captchaToast.textContent = "Prawie, myszko. Zaznacz tylko Lilę, Rocky’ego, Kotka i Kicię.";
+        captchaToast.textContent = "Nie to. Tylko Lila, Rocky, Kotek i Kicia.";
         return;
       }
       captchaToast.textContent = "";
@@ -1111,10 +1111,10 @@
     const loveToast = document.getElementById("loveToast");
     let loveDodges = 0;
     const loveLines = [
-      "Ej. Tego przycisku nie ma w ofercie.",
-      "Nie ucieka, bo zna prawidłową odpowiedź.",
-      "Myszko, nawet nie próbuj. Serce ma firewall.",
-      "Dobra, złapałaś go. Ale i tak zamieniam to na Tak."
+      "Nie da się.",
+      "Dalej nie da się.",
+      "Misia, no weź.",
+      "Dobra. I tak zamieniam to na Tak."
     ];
 
     function dodgeLove(e) {
@@ -1139,7 +1139,7 @@
     noLove.addEventListener("click", (e) => {
       e.preventDefault();
       if (loveDodges >= 4) {
-        loveToast.textContent = "Widzisz? Nawet „Nie” nauczyło się mówić „Tak”.";
+        loveToast.textContent = "No widzisz. Wyszło Tak.";
         setTimeout(() => show("pizza"), 700);
       }
     });
@@ -1147,22 +1147,22 @@
 
     const pizzaToast = document.getElementById("pizzaToast");
     document.getElementById("pizzaYes").addEventListener("click", () => {
-      pizzaToast.textContent = "Rozumiem. Pizza z plaży to poważna konkurencja. I tak wygrywasz Ty… prawie.";
+      pizzaToast.textContent = "No jasne. Ta pizza była konkretna.";
       setTimeout(() => show("tea"), 1100);
     });
     document.getElementById("pizzaNo").addEventListener("click", () => {
-      pizzaToast.textContent = "Kłamczuszka. Ale słodka. Zapisuję to jako Tak dla mnie.";
+      pizzaToast.textContent = "Dobra. Udam, że Ci wierzę.";
       setTimeout(() => show("tea"), 1100);
     });
 
     const teaToast = document.getElementById("teaToast");
     const teaNextWrap = document.getElementById("teaNextWrap");
     document.getElementById("teaYes").addEventListener("click", () => {
-      teaToast.textContent = "Oświadczyny przyjęte. Herbata może być zazdrosna.";
+      teaToast.textContent = "Dzięki.";
       teaNextWrap.hidden = false;
     });
     document.getElementById("teaNo").addEventListener("click", () => {
-      teaToast.textContent = "Szok. Zdrada przy filiżance. Na szczęście nadal Cię lubię.";
+      teaToast.textContent = "No to trudno. I tak Cię lubię.";
       teaNextWrap.hidden = false;
     });
     document.getElementById("teaNext").addEventListener("click", () => show("hold"));
@@ -1184,7 +1184,7 @@
       holdStart = 0;
       holdFill.style.width = "0%";
       holdLabel.textContent = "Przytrzymaj mnie";
-      holdToast.textContent = "Puściłaś za wcześnie, słodziaczku. Przycisk wybacza, ale trzeba od nowa.";
+      holdToast.textContent = "Puściłaś za wcześnie. Jeszcze raz.";
     }
 
     function tickHold(now) {
